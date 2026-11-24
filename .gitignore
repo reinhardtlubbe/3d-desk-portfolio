@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vercel
+.claude/settings.local.json
+
+# Local design references (cv.png contains private referee details)
+refrences/
+reference/
