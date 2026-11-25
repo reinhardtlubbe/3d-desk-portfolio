@@ -25,7 +25,7 @@
 /* ---------- Menu bar ---------- */
 .os-menubar {
   position: relative;
-  z-index: 3;
+  z-index: 100000; /* always above windows */
   height: 30px;
   padding: 0 14px;
   display: flex;
@@ -87,6 +87,12 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Fades out while windows are open so it never shows through their glass. */
+.os-welcome.is-dimmed {
+  opacity: 0;
 }
 
 .os-welcome__hello {
@@ -115,7 +121,7 @@
 /* ---------- Dock ---------- */
 .os-dock {
   position: absolute;
-  z-index: 3;
+  z-index: 100000; /* always above windows */
   left: 50%;
   bottom: 12px;
   transform: translateX(-50%);

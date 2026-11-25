@@ -1,0 +1,132 @@
+.os-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(22, 19, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 0.5px rgba(0, 0, 0, 0.6);
+  animation: os-window-open 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+}
+
+.os-window[hidden] {
+  display: none;
+}
+
+.os-window:not(.is-active) {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Fills the area between the menu bar and the dock. */
+.os-window.is-maximized {
+  left: 8px;
+  right: 8px;
+  top: 38px;
+  bottom: 96px;
+  border-radius: 10px;
+}
+
+@keyframes os-window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+}
+
+.os-window__titlebar {
+  position: relative;
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  touch-action: none;
+}
+
+.os-window__titlebar:active {
+  cursor: grabbing;
+}
+
+.is-maximized .os-window__titlebar {
+  cursor: default;
+}
+
+.os-window__lights {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.os-light {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.os-light--close {
+  background: #ff5f57;
+}
+.os-light--min {
+  background: #febc2e;
+}
+.os-light--max {
+  background: #28c840;
+}
+
+.os-window:not(.is-active) .os-light {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.os-light:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.os-window__title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.os-window:not(.is-active) .os-window__title {
+  opacity: 0.55;
+}
+
+.os-window__icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.os-window__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.os-window__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 28px 28px;
+  user-select: text;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}

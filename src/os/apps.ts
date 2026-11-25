@@ -10,19 +10,60 @@ export interface AppDef {
   icon: IconName
   /** Icon tile background. */
   gradient: string
+  /** Default window size in screen px (the on-monitor desktop is 1240 × 720). */
+  size: { w: number; h: number }
 }
 
 export const APPS: AppDef[] = [
-  { id: 'about', label: 'About', icon: 'user', gradient: 'linear-gradient(145deg, #7b6bff, #4a3dff)' },
-  { id: 'education', label: 'Education', icon: 'cap', gradient: 'linear-gradient(145deg, #ffb547, #ff7a2e)' },
-  { id: 'skills', label: 'Skills', icon: 'code', gradient: 'linear-gradient(145deg, #2fd0a0, #13866f)' },
-  { id: 'experience', label: 'Experience', icon: 'briefcase', gradient: 'linear-gradient(145deg, #ff6b8b, #d6336c)' },
-  { id: 'projects', label: 'Projects', icon: 'folder', gradient: 'linear-gradient(145deg, #4cc9f0, #3a6df0)' },
+  {
+    id: 'about',
+    label: 'About',
+    icon: 'user',
+    gradient: 'linear-gradient(145deg, #7b6bff, #4a3dff)',
+    size: { w: 580, h: 470 },
+  },
+  {
+    id: 'education',
+    label: 'Education',
+    icon: 'cap',
+    gradient: 'linear-gradient(145deg, #ffb547, #ff7a2e)',
+    size: { w: 560, h: 430 },
+  },
+  {
+    id: 'skills',
+    label: 'Skills',
+    icon: 'code',
+    gradient: 'linear-gradient(145deg, #2fd0a0, #13866f)',
+    size: { w: 540, h: 440 },
+  },
+  {
+    id: 'experience',
+    label: 'Experience',
+    icon: 'briefcase',
+    gradient: 'linear-gradient(145deg, #ff6b8b, #d6336c)',
+    size: { w: 620, h: 490 },
+  },
+  {
+    id: 'projects',
+    label: 'Projects',
+    icon: 'folder',
+    gradient: 'linear-gradient(145deg, #4cc9f0, #3a6df0)',
+    size: { w: 680, h: 540 },
+  },
   {
     id: 'certifications',
     label: 'Certifications',
     icon: 'award',
     gradient: 'linear-gradient(145deg, #c77dff, #8a3cff)',
+    size: { w: 500, h: 380 },
   },
-  { id: 'contact', label: 'Contact', icon: 'mail', gradient: 'linear-gradient(145deg, #f4f4f8, #b9bccb)' },
+  {
+    id: 'contact',
+    label: 'Contact',
+    icon: 'mail',
+    gradient: 'linear-gradient(145deg, #f4f4f8, #b9bccb)',
+    size: { w: 480, h: 420 },
+  },
 ]
+
+export const getApp = (id: AppId) => APPS.find((a) => a.id === id)!
