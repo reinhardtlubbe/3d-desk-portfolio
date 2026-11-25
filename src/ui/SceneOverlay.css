@@ -1,0 +1,88 @@
+.scene-hint,
+.scene-back {
+  position: fixed;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  color: #f4f2ff;
+  background: rgba(16, 14, 34, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.scene-hint {
+  left: 50%;
+  bottom: 28px;
+  margin: 0;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  transform: translate(-50%, 8px);
+}
+
+.scene-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  /* Wait for the lock screen to fade before appearing. */
+  transition-delay: 0.6s;
+}
+
+.scene-hint__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8f7bff;
+  box-shadow: 0 0 10px #8f7bff;
+  animation: hint-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.scene-back {
+  top: 20px;
+  left: 20px;
+  padding: 8px 10px 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transform: translateY(-8px);
+}
+
+.scene-back.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.scene-back:hover {
+  background: rgba(40, 34, 80, 0.7);
+}
+
+.scene-back:focus-visible {
+  outline: 2px solid #9d8cff;
+  outline-offset: 3px;
+}
+
+.scene-back kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.8;
+}
