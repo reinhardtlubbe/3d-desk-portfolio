@@ -80,7 +80,7 @@ export const profile: Profile = {
   phone: '0721882218',
   email: 'reinhardt.lubbe@gmail.com',
   github: 'https://github.com/reinhardtlubbe',
-  cvUrl: '', // TODO: optional, e.g. '/Reinhardt-Lubbe-CV.pdf' in /public
+  cvUrl: '/Reinhardt-Lubbe-CV.pdf', // public/ copy WITHOUT the references section
   photoUrl: '/profile.png',
   summary:
     'Motivated BSc Information Technology (Software Engineering) student with hands-on experience in software development, relational database design, SQL and backend systems. Experienced in developing data-driven applications, implementing database schemas and migrations, and building data processing and analytics solutions. Practical industry exposure through Swordfish Software, complemented by academic projects involving mobile application development, data normalisation and budget forecasting. Passionate about solving real-world problems through efficient, scalable and reliable software solutions.',
