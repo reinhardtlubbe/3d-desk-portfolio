@@ -8,3 +8,4 @@ dist
 # Local design references (cv.png contains private referee details)
 refrences/
 reference/
+.env*
