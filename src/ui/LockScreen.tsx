@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
 import { useNow } from '../hooks/useNow'
+import Avatar from './Avatar'
 import './LockScreen.css'
 
 interface LockScreenProps {
@@ -12,11 +13,6 @@ interface LockScreenProps {
   buttonLabel?: string
   note?: string
 }
-
-const initials = profile.name
-  .split(' ')
-  .map((part) => part[0])
-  .join('')
 
 /** Minimal modern lock screen, blurred over the live 3D scene behind it. */
 export default function LockScreen({
@@ -71,9 +67,7 @@ export default function LockScreen({
       </div>
 
       <div className="lock__user">
-        <div className="lock__avatar" aria-hidden="true">
-          {initials}
-        </div>
+        <Avatar className="lock__avatar" />
         <h1 className="lock__name">{profile.name}</h1>
         <p className="lock__title">{profile.title}</p>
         {ready ? (

@@ -11,6 +11,8 @@ export interface Profile {
   email: string
   github: string
   cvUrl: string
+  /** Profile photo in /public. Falls back to initials if the file is missing. */
+  photoUrl: string
   summary: string
 }
 
@@ -26,12 +28,27 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface ProjectSection {
+  title: string
+  items: string[]
+}
+
 export interface Project {
   name: string
   tagline: string
   context: string
+  /** Source repository. */
   url: string
+  /** Live site, if the project is deployed. */
+  liveUrl?: string
+  /** One-paragraph overview. */
+  summary?: string
+  /** Short facts shown as tiles, e.g. { value: '19', label: 'SQLite tables' }. */
+  stats?: { value: string; label: string }[]
+  /** Always-visible key points. */
   bullets: string[]
+  /** Longer detail, shown when the card is expanded. */
+  sections?: ProjectSection[]
   tech: string[]
 }
 
@@ -46,6 +63,8 @@ export interface ExperienceItem {
 export interface Certification {
   issuer: string
   name: string
+  /** Certificate scan in /public/certificates. The viewer shows a placeholder if it is missing. */
+  image: string
 }
 
 export const profile: Profile = {
@@ -53,8 +72,9 @@ export const profile: Profile = {
   title: 'Software Engineer',
   phone: '0721882218',
   email: 'reinhardt.lubbe@gmail.com',
-  github: '', // TODO: add GitHub profile URL
+  github: 'https://github.com/reinhardtlubbe',
   cvUrl: '', // TODO: optional, e.g. '/Reinhardt-Lubbe-CV.pdf' in /public
+  photoUrl: '/profile.png',
   summary:
     'Motivated BSc Information Technology (Software Engineering) student with hands-on experience in software development, relational database design, SQL and backend systems. Experienced in developing data-driven applications, implementing database schemas and migrations, and building data processing and analytics solutions. Practical industry exposure through Swordfish Software, complemented by academic projects involving mobile application development, data normalisation and budget forecasting. Passionate about solving real-world problems through efficient, scalable and reliable software solutions.',
 }
@@ -82,30 +102,122 @@ export const education: EducationItem[] = [
 ]
 
 export const skills: SkillGroup[] = [
-  { label: 'Programming languages', items: ['Python', 'JavaScript', 'PHP', 'HTML5', 'CSS3'] },
+  {
+    label: 'Programming languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'PHP', 'HTML5', 'CSS3'],
+  },
   { label: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite'] },
-  { label: 'Frameworks & technologies', items: ['React Native', 'Expo', 'REST APIs'] },
+  {
+    label: 'Frameworks & libraries',
+    items: ['React', 'React Native', 'Expo', 'Three.js', 'React Three Fiber', 'GSAP', 'REST APIs'],
+  },
+  {
+    label: 'Data & backend',
+    items: [
+      'Relational schema design',
+      'Versioned migrations',
+      'Data validation & normalisation',
+      'Transactions & data integrity',
+      'Role-based access control',
+    ],
+  },
+  { label: 'Testing', items: ['Jest', 'ts-jest'] },
   {
     label: 'Software & tools',
-    items: ['GitHub', 'Git', 'Visual Studio Code', 'IntelliJ', 'Android Studio'],
+    items: ['Git', 'GitHub', 'Vite', 'Vercel', 'Visual Studio Code', 'IntelliJ', 'Android Studio'],
   },
 ]
 
 export const projects: Project[] = [
   {
     name: 'PIM Analytics',
-    tagline: 'Data Analytics and Budget Forecasting Application',
-    context: 'Final-year group project · Eduvos · 2026',
-    url: '', // TODO: GitHub repository link
-    bullets: [
-      'Mobile-first analytics app for Planit Media that standardises advertising data from multiple platforms, generates campaign performance dashboards and supports data-driven budget forecasting.',
-      'Designed and implemented the SQLite relational database schema and versioned database migrations.',
-      'Developed backend services supporting data ingestion, validation, normalisation and storage.',
-      'Implemented data processing logic to identify duplicates, manage invalid records and maintain data integrity.',
-      'Contributed to SQL-based data aggregation and analytics functionality supporting KPI dashboards and budget forecasting.',
-      'Collaborated with a three-member development team to integrate backend services with the mobile application.',
+    tagline: 'Offline-first data ingestion, analytics and budget forecasting for paid media',
+    context: 'Final-year group project · Eduvos · 2026 · built for PlanIt Media',
+    url: 'https://github.com/reinhardtlubbe/pim-analytics',
+    summary:
+      'A React Native app that turns CSV and Excel exports from advertising platforms (Meta and TikTok) into one consistent local dataset. Users inspect a file, confirm its column mapping, validate and process the rows, review exceptions, analyse campaign performance and model future budget allocations, all on the device with no application server.',
+    stats: [
+      { value: '19', label: 'SQLite tables' },
+      { value: '76/76', label: 'tests passing' },
+      { value: '0', label: 'backend servers' },
+      { value: '3', label: 'person team' },
     ],
-    tech: ['TypeScript', 'React Native', 'Expo', 'SQLite', 'SQL'],
+    bullets: [
+      'Owned the database and backend/data-processing areas in a three-person team.',
+      'Designed the relational SQLite schema (constraints, indexes, triggers) and its versioned migration path.',
+      'Built the ingestion → validation → normalisation → persistence pipeline, with duplicate detection and quarantine.',
+      'Laid the SQL reporting and data-access foundations used by the analytics and forecasting features.',
+    ],
+    sections: [
+      {
+        title: 'My contribution',
+        items: [
+          'Designed and implemented the relational SQLite schema, constraints, indexes and versioned migrations.',
+          'Built database initialisation, reference-data seeding, serialised transactions and interrupted-run recovery.',
+          'Developed service-layer workflows for ingestion, validation, normalisation, persistence, duplicate detection and quarantine.',
+          'Supported mapping confirmations, processing history, auditability and SQL-backed reporting.',
+          'Implemented the data-access and processing foundations used by analytics and forecasting.',
+        ],
+      },
+      {
+        title: 'Data pipeline',
+        items: [
+          'Imports .csv and .xlsx files up to 25 MB, checking file type, signature and size, and rejecting repeat uploads by SHA-256 hash.',
+          'Detects the header row, blank and summary rows, and whether the export comes from Meta, TikTok or Google Ads.',
+          'Suggests column mappings to a single standard media-record model; approved mappings are stored as immutable confirmations so every run is reproducible.',
+          'Processes rows in chunks of 500: parses dates and metrics, standardises platforms and placements, classifies objectives and converts spend to ZAR with dated exchange rates.',
+          'Quarantines invalid rows and exact duplicates (SHA-256 fingerprints) with their original values and reasons; flags likely business-key duplicates for review.',
+          'Persists records, issues, totals and audit events in one SQLite transaction (mutex-serialised, BEGIN IMMEDIATE, savepoints); reprocessing supersedes older runs and interrupted runs are recovered on startup.',
+        ],
+      },
+      {
+        title: 'Analytics & forecasting',
+        items: [
+          'Filterable results by supplier, client, account, platform, campaign type, month or run, with CSV/XLSX export.',
+          'Historical CPC, CPM, CTR and conversion-rate metrics from 3-, 6- or 12-month baselines.',
+          'Seasonal CPC adjustment with 12+ months of history, and variability bands around estimates.',
+          'Log-log spend-to-click model for diminishing returns, an efficiency-weighted recommended budget split, and manual allocations that must total 100%.',
+        ],
+      },
+      {
+        title: 'Database & security',
+        items: [
+          '19 tables covering reference data, identity and access, ingestion and mapping, processing and quality, and forecasting.',
+          'Foreign keys, check and unique constraints, partial unique indexes and triggers enforce rules such as one active run per file.',
+          'PBKDF2-HMAC-SHA-256 password hashing, hashed random session tokens with 7-day expiry, and SecureStore token storage.',
+          'Administrator, Analyst and Viewer roles; parameterised SQL throughout the service layer.',
+        ],
+      },
+    ],
+    tech: [
+      'TypeScript',
+      'SQL',
+      'React Native',
+      'React',
+      'Expo',
+      'SQLite',
+      'React Navigation',
+      'Papa Parse',
+      'SheetJS',
+      'Jest',
+    ],
+  },
+  {
+    name: 'Interactive 3D Desk Portfolio',
+    tagline: 'This website: a 3D desk scene with a working desktop OS on its monitor',
+    context: 'Personal project · 2026',
+    url: 'https://github.com/reinhardtlubbe/cv_3D_desktop',
+    liveUrl: 'https://cv-3d-desktop.vercel.app',
+    summary:
+      'An interactive portfolio rendered in the browser. Visitors look around a softly lit desk built entirely from code (no 3D models), sit down at the monitor, and browse this CV in a macOS-style desktop that runs as live React on the screen.',
+    bullets: [
+      'Built the scene with Three.js through React Three Fiber: limited orbit, bloom post-processing, and a lamp that cross-fades the room between two lighting moods.',
+      'Animated a GSAP camera transition to a seated view that sizes the screen to any window shape.',
+      'Rendered the desktop as real, interactive React on the 3D monitor, with draggable, minimisable windows and a dock.',
+      'Lazy-loaded the 3D engine so the first paint is about 77 kB, with a 2D fallback for phones and touch devices.',
+      'Added keyboard navigation, reduced-motion support and SEO metadata; deployed on Vercel with automatic deploys from GitHub.',
+    ],
+    tech: ['TypeScript', 'React', 'Three.js', 'React Three Fiber', 'GSAP', 'Vite', 'Vercel'],
   },
   {
     name: 'FluxConnect',
@@ -139,10 +251,11 @@ export const experience: ExperienceItem[] = [
   },
 ]
 
+/** Drop the scans into public/certificates/ using exactly these filenames. */
 export const certifications: Certification[] = [
-  { issuer: 'Udemy', name: 'Python Zero to Hero' },
-  { issuer: 'LearnFast', name: 'Assessor Certification' },
-  { issuer: 'Eduvos', name: 'Top Achiever Certificate' },
+  { issuer: 'Udemy', name: 'Python Zero to Hero', image: '/certificates/python-zero-to-hero.png' },
+  { issuer: 'LearnFast', name: 'Assessor Certification', image: '/certificates/assessor-certification.png' },
+  { issuer: 'Eduvos', name: 'Top Achiever Certificate', image: '/certificates/top-achiever.png' },
 ]
 
 export const referencesNote = 'References available on request.'

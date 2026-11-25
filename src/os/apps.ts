@@ -48,14 +48,14 @@ export const APPS: AppDef[] = [
     label: 'Projects',
     icon: 'folder',
     gradient: 'linear-gradient(145deg, #4cc9f0, #3a6df0)',
-    size: { w: 680, h: 540 },
+    size: { w: 720, h: 560 },
   },
   {
     id: 'certifications',
     label: 'Certifications',
     icon: 'award',
     gradient: 'linear-gradient(145deg, #c77dff, #8a3cff)',
-    size: { w: 500, h: 380 },
+    size: { w: 600, h: 520 },
   },
   {
     id: 'contact',

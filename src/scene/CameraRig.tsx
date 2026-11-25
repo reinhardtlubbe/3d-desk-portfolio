@@ -59,6 +59,8 @@ export default function CameraRig({ enabled, view }: CameraRigProps) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const size = useThree((s) => s.size)
   const [tweening, setTweening] = useState(false)
+  /** Mirrors `tweening` synchronously, for effects that run before the state update lands. */
+  const tweeningRef = useRef(false)
 
   const prevView = useRef<View>(view)
   const roomPose = useRef<Pose | null>(null)
@@ -84,6 +86,7 @@ export default function CameraRig({ enabled, view }: CameraRigProps) {
     const fromPosition = camera.position.clone()
     const fromTarget = c.target.clone()
     const progress = { t: 0 }
+    tweeningRef.current = true
     setTweening(true)
     // OrbitControls is disabled during the tween, so we aim the camera ourselves each frame.
     const tween = gsap.to(progress, {
@@ -95,23 +98,31 @@ export default function CameraRig({ enabled, view }: CameraRigProps) {
         c.target.lerpVectors(fromTarget, to.target, progress.t)
         camera.lookAt(c.target)
       },
-      onComplete: () => setTweening(false),
+      onComplete: () => {
+        tweeningRef.current = false
+        setTweening(false)
+      },
     })
     return () => {
       tween.kill()
+      tweeningRef.current = false
       setTweening(false)
     }
   }, [view, camera])
 
   // Keep the screen framed if the window is resized while seated.
+  // Runs only on real size changes, and reads view/tween state from refs: reacting to the view
+  // change itself would snap the camera to the seated pose for one frame before the tween starts.
+  const viewRef = useRef(view)
+  viewRef.current = view
   useEffect(() => {
     const c = controls.current
-    if (!c || view !== 'screen' || tweening) return
+    if (!c || viewRef.current !== 'screen' || tweeningRef.current) return
     const pose = seatedPose(camera)
     camera.position.copy(pose.position)
     c.target.copy(pose.target)
     camera.lookAt(c.target)
-  }, [size, view, tweening, camera])
+  }, [size, camera])
 
   return (
     <OrbitControls

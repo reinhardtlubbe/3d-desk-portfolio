@@ -1,10 +1,6 @@
 import { education, experience, profile } from '../../data/content'
 import type { PageProps } from './types'
-
-const initials = profile.name
-  .split(' ')
-  .map((p) => p[0])
-  .join('')
+import Avatar from '../../ui/Avatar'
 
 export default function AboutPage({ onOpenApp }: PageProps) {
   const study = education[0]
@@ -13,9 +9,7 @@ export default function AboutPage({ onOpenApp }: PageProps) {
   return (
     <article className="page">
       <header className="about-hero">
-        <div className="about-avatar" aria-hidden="true">
-          {initials}
-        </div>
+        <Avatar className="about-avatar" />
         <div>
           <h1 className="page-title">{profile.name}</h1>
           <p className="page-subtitle">{profile.title}</p>
