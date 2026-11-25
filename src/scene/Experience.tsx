@@ -1,3 +1,4 @@
+import type { RefObject } from 'react'
 import { Canvas } from '@react-three/fiber'
 import CameraRig, { CAMERA_START } from './CameraRig'
 import Effects from './Effects'
@@ -21,9 +22,11 @@ interface ExperienceProps {
   interactive: boolean
   view: View
   onRequestView: (view: View) => void
+  /** DOM layer above the canvas that hosts the monitor's live HTML screen. */
+  screenLayer: RefObject<HTMLDivElement | null>
 }
 
-export default function Experience({ interactive, view, onRequestView }: ExperienceProps) {
+export default function Experience({ interactive, view, onRequestView, screenLayer }: ExperienceProps) {
   return (
     <Canvas
       className="scene-canvas"
@@ -40,11 +43,16 @@ export default function Experience({ interactive, view, onRequestView }: Experie
       <Desk />
       <DeskMat />
       <Shelf />
-      <MainMonitor interactive={interactive && view === 'room'} onActivate={() => onRequestView('screen')} />
+      <MainMonitor
+        interactive={interactive && view === 'room'}
+        seated={interactive && view === 'screen'}
+        onActivate={() => onRequestView('screen')}
+        htmlLayer={screenLayer}
+      />
       <SideMonitor />
       <ShelfKeyboard />
       <MechanicalKeyboard />
-      <CameraRig enabled={interactive} view={view} onRequestView={onRequestView} />
+      <CameraRig enabled={interactive} view={view} />
       <Effects />
     </Canvas>
   )

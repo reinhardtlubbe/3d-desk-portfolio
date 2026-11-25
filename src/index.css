@@ -23,3 +23,10 @@ body {
   position: fixed !important;
   inset: 0;
 }
+
+/* Hosts the monitor's live HTML screen, exactly over the canvas. */
+.screen-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}

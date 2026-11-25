@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
@@ -13,7 +13,7 @@ import type { View } from './view'
  *   desk, so we stay well inside ±90° (the "180° in front" arc) to never see past the wall edges.
  * - Polar 0 = looking straight down from above, π/2 = level with the target. Max stays a little
  *   above level so the camera never dips under the desk top.
- * Manual zoom is disabled: any zoom-in gesture (wheel / trackpad pinch) sits you at the screen.
+ * Manual zoom is disabled: any zoom-in gesture sits you at the screen (see hooks/useZoomGesture).
  */
 export const ORBIT_TARGET: [number, number, number] = [0.08, 0.3, -0.15]
 export const CAMERA_START: [number, number, number] = [0.15, 0.68, 1.35]
@@ -26,10 +26,6 @@ export const TWEEN_DURATION = 1.4
 export const TWEEN_EASE = 'power3.inOut'
 /** Margin around the screen in the seated view: 1 = screen edges touch the viewport edges. */
 export const SCREEN_FILL = 1.06
-/** Accumulated wheel deltaY needed before a scroll counts as a zoom gesture (filters tiny nudges). */
-export const WHEEL_THRESHOLD = 25
-/** Ignore wheel input this long after a transition ends (swallows trackpad momentum). */
-export const WHEEL_COOLDOWN_MS = 500
 
 interface Pose {
   position: THREE.Vector3
@@ -57,26 +53,17 @@ interface CameraRigProps {
   /** False while the lock screen is up. */
   enabled: boolean
   view: View
-  onRequestView: (view: View) => void
 }
 
 /** Limited orbit in the room, plus a GSAP tween to/from the seated screen view. */
-export default function CameraRig({ enabled, view, onRequestView }: CameraRigProps) {
+export default function CameraRig({ enabled, view }: CameraRigProps) {
   const controls = useRef<OrbitControlsImpl>(null)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
-  const gl = useThree((s) => s.gl)
   const size = useThree((s) => s.size)
   const [tweening, setTweening] = useState(false)
 
   const prevView = useRef<View>(view)
   const roomPose = useRef<Pose | null>(null)
-  const lastTransitionEnd = useRef(0)
-
-  // Latest values for the native wheel listener (avoids re-binding it every render).
-  const live = useRef({ enabled, view, tweening, onRequestView })
-  useLayoutEffect(() => {
-    live.current = { enabled, view, tweening, onRequestView }
-  })
 
   // Tween the camera whenever the view changes.
   useEffect(() => {
@@ -110,10 +97,7 @@ export default function CameraRig({ enabled, view, onRequestView }: CameraRigPro
         c.target.lerpVectors(fromTarget, to.target, progress.t)
         camera.lookAt(c.target)
       },
-      onComplete: () => {
-        lastTransitionEnd.current = performance.now()
-        setTweening(false)
-      },
+      onComplete: () => setTweening(false),
     })
     return () => {
       tween.kill()
@@ -130,36 +114,6 @@ export default function CameraRig({ enabled, view, onRequestView }: CameraRigPro
     c.target.copy(pose.target)
     camera.lookAt(c.target)
   }, [size, view, tweening, camera])
-
-  // Wheel / trackpad pinch: zoom in = sit down at the screen, zoom out = stand back up.
-  useEffect(() => {
-    const el = gl.domElement
-    let accumulated = 0
-    let resetTimer = 0
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) e.preventDefault() // trackpad pinch: stop the browser zooming the page
-      const { enabled, view, tweening, onRequestView } = live.current
-      if (!enabled || tweening) return
-      if (performance.now() - lastTransitionEnd.current < WHEEL_COOLDOWN_MS) return
-
-      accumulated += e.deltaY
-      window.clearTimeout(resetTimer)
-      resetTimer = window.setTimeout(() => (accumulated = 0), 200)
-
-      if (view === 'room' && accumulated < -WHEEL_THRESHOLD) {
-        accumulated = 0
-        onRequestView('screen')
-      } else if (view === 'screen' && accumulated > WHEEL_THRESHOLD) {
-        accumulated = 0
-        onRequestView('room')
-      }
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => {
-      el.removeEventListener('wheel', onWheel)
-      window.clearTimeout(resetTimer)
-    }
-  }, [gl])
 
   return (
     <OrbitControls

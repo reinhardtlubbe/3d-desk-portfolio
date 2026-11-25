@@ -52,14 +52,15 @@
 }
 
 .scene-back {
-  top: 20px;
+  /* Bottom-left so it never covers the on-screen menu bar when seated. */
+  bottom: 20px;
   left: 20px;
   padding: 8px 10px 8px 16px;
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  transform: translateY(-8px);
+  transform: translateY(8px);
 }
 
 .scene-back.is-visible {
