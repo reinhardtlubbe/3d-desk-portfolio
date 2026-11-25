@@ -34,7 +34,7 @@ function mulberry32(seed: number) {
 export function makeWalnutTexture() {
   const { canvas, ctx } = makeCanvas(1024, 256)
   const rand = mulberry32(7)
-  ctx.fillStyle = '#5b3a25'
+  ctx.fillStyle = '#7a4e31'
   ctx.fillRect(0, 0, 1024, 256)
   for (let i = 0; i < 220; i++) {
     const y = rand() * 256
@@ -63,7 +63,7 @@ export function makeFeltTexture() {
   const rand = mulberry32(42)
   const img = ctx.createImageData(size, size)
   for (let i = 0; i < img.data.length; i += 4) {
-    const v = 36 + rand() * 22
+    const v = 66 + rand() * 26
     img.data[i] = v
     img.data[i + 1] = v
     img.data[i + 2] = v + 3

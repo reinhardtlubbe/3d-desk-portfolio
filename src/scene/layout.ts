@@ -25,7 +25,16 @@ export const MAIN_MONITOR = { x: 0.12, y: 0.47, z: -0.33, width: 0.62, height: 0
  * Secondary portrait monitor on the left. rotationY (radians) turns it toward the seated user:
  * positive values swing its screen normal toward +x (the centre of the desk).
  */
-export const SIDE_MONITOR = { x: -0.37, y: 0.47, z: -0.31, width: 0.23, height: 0.41, rotationY: 0.3 }
+export const SIDE_MONITOR = {
+  // Sits right next to the main monitor (its left edge is at x ≈ -0.2), like the reference photo.
+  x: -0.33,
+  // Top edge level with the main monitor's top (0.47 + 0.36/2 = 0.65): y = 0.65 - height/2.
+  y: 0.445,
+  z: -0.31,
+  width: 0.23,
+  height: 0.41,
+  rotationY: 0.3,
+}
 
 /** Felt desk mat, lying on the desk in front of the shelf. */
 export const DESK_MAT = { x: 0.08, z: 0.13, width: 0.95, depth: 0.42, thickness: 0.004 }

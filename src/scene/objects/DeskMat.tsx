@@ -13,7 +13,7 @@ export default function DeskMat() {
       smoothness={2}
       position={[DESK_MAT.x, DESK_MAT.thickness / 2, DESK_MAT.z]}
     >
-      <meshStandardMaterial map={felt} color="#e6e6f0" roughness={1} />
+      <meshStandardMaterial map={felt} color="#ffffff" roughness={1} />
     </RoundedBox>
   )
 }
