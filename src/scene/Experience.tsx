@@ -21,6 +21,7 @@ import Watch from './objects/Watch'
 import Tray from './objects/Tray'
 import Printer from './objects/Printer'
 import MonitorLightBar from './objects/MonitorLightBar'
+import Poster from './objects/Poster'
 import { tweenToMood, type Mood } from './moods'
 import ReadySignal from './ReadySignal'
 import type { View } from './view'
@@ -91,6 +92,7 @@ export default function Experience({
       <Watch />
       <Tray />
       <Printer />
+      <Poster />
       <CameraRig enabled={interactive} view={view} />
       <Effects />
       {onReady && <ReadySignal onReady={onReady} />}

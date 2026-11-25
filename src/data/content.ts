@@ -28,8 +28,13 @@ export interface SkillGroup {
   items: string[]
 }
 
+/** Diagram components available to project sections (see src/os/diagrams). */
+export type DiagramId = 'pim-flow' | 'pim-architecture'
+
 export interface ProjectSection {
   title: string
+  /** Optional diagram shown above the items. */
+  diagram?: DiagramId
   items: string[]
 }
 
@@ -162,6 +167,11 @@ export const projects: Project[] = [
         ],
       },
       {
+        title: 'Application flow',
+        diagram: 'pim-flow',
+        items: [],
+      },
+      {
         title: 'Data pipeline',
         items: [
           'Imports .csv and .xlsx files up to 25 MB, checking file type, signature and size, and rejecting repeat uploads by SHA-256 hash.',
@@ -179,6 +189,13 @@ export const projects: Project[] = [
           'Historical CPC, CPM, CTR and conversion-rate metrics from 3-, 6- or 12-month baselines.',
           'Seasonal CPC adjustment with 12+ months of history, and variability bands around estimates.',
           'Log-log spend-to-click model for diminishing returns, an efficiency-weighted recommended budget split, and manual allocations that must total 100%.',
+        ],
+      },
+      {
+        title: 'System architecture',
+        diagram: 'pim-architecture',
+        items: [
+          'Layered and fully local: screens call services through navigation and state; services own all ingestion, processing, reporting and forecasting logic; there is no remote API.',
         ],
       },
       {

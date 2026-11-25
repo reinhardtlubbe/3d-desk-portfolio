@@ -65,6 +65,14 @@ export default function ContactPage() {
         )}
       </ul>
 
+      {profile.cvUrl && (
+        <div className="actions contact-cv">
+          <a className="btn btn--primary" href={profile.cvUrl} download>
+            Download CV (PDF)
+          </a>
+        </div>
+      )}
+
       <p className="muted">{referencesNote}</p>
     </article>
   )

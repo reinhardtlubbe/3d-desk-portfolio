@@ -1,4 +1,5 @@
 import { projects } from '../../data/content'
+import { DIAGRAMS } from '../diagrams'
 
 export default function ProjectsPage() {
   return (
@@ -32,16 +33,26 @@ export default function ProjectsPage() {
           {project.sections && (
             <details className="project__more">
               <summary>More details</summary>
-              {project.sections.map((section) => (
-                <div key={section.title} className="project__section">
-                  <h3>{section.title}</h3>
-                  <ul className="bullets">
-                    {section.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {project.sections.map((section) => {
+                const Diagram = section.diagram ? DIAGRAMS[section.diagram] : null
+                return (
+                  <div key={section.title} className="project__section">
+                    <h3>{section.title}</h3>
+                    {Diagram && (
+                      <div className="diagram">
+                        <Diagram />
+                      </div>
+                    )}
+                    {section.items.length > 0 && (
+                      <ul className="bullets">
+                        {section.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )
+              })}
             </details>
           )}
 

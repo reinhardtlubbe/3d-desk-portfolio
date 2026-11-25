@@ -53,3 +53,9 @@ export const CONTROLLER = { x: 0.37, z: 0.24, rotationY: -0.35 }
 export const WATCH = { x: -0.2, z: 0.2, rotationY: 0.95 }
 export const TRAY = { x: -0.63, z: 0.2, rotationY: 0.12 }
 export const PRINTER = { x: 0.77, z: -0.19 }
+
+/**
+ * Framed poster on the wall, right of the main monitor and above the printer.
+ * x/y = centre on the wall; the frame is sized from the image, within these bounds.
+ */
+export const POSTER = { x: 0.77, y: 0.57, maxWidth: 0.32, maxHeight: 0.42 }

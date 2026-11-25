@@ -565,3 +565,26 @@
 .cert-detail__meta {
   margin: -2px 0 0;
 }
+
+/* ---------- Project diagrams ---------- */
+.diagram {
+  margin: 10px 0 6px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(10, 8, 24, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* On phones, keep text legible and let the diagram scroll sideways instead of shrinking. */
+  min-width: 540px;
+}
+
+.contact-cv {
+  margin-bottom: 14px;
+}
