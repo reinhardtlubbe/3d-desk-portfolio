@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type RefObject } from 'react'
+import { useMemo, useState, type RefObject } from 'react'
 import { Html, RoundedBox } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import { MAIN_MONITOR as M } from '../layout'
 import { makeWallpaperTexture } from '../textures/canvasTextures'
 import MonitorArm from './MonitorArm'
 import Desktop from '../../os/Desktop'
+import { useHoverCursor } from '../useHoverCursor'
 
 const BEZEL = 0.008
 const PANEL_DEPTH = 0.018
@@ -40,19 +41,14 @@ interface MainMonitorProps {
   htmlLayer: RefObject<HTMLDivElement | null>
 }
 
-/** Main landscape monitor: the only clickable object. Phase 2 swaps the texture for live HTML. */
+/** Main landscape monitor. Clicking it seats the visitor; the screen shows the live HTML desktop. */
 export default function MainMonitor({ interactive, seated, onActivate, htmlLayer }: MainMonitorProps) {
   const wallpaper = useMemo(() => makeWallpaperTexture(M.width / M.height), [])
   const backZ = M.z - PANEL_DEPTH / 2 - HOUSING_DEPTH
   const [hovered, setHovered] = useState(false)
   const highlight = hovered && interactive
 
-  useEffect(() => {
-    document.body.style.cursor = highlight ? 'pointer' : ''
-    return () => {
-      document.body.style.cursor = ''
-    }
-  }, [highlight])
+  useHoverCursor(highlight)
 
   const activate = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()

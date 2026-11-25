@@ -1,16 +1,17 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { RoundedBox } from '@react-three/drei'
 import { SIDE_MONITOR as M } from '../layout'
-import { makeTerminalTexture } from '../textures/canvasTextures'
+import { createTerminalScreen } from '../textures/terminalScreen'
 import MonitorArm from './MonitorArm'
 
 const BEZEL = 0.007
 const PANEL_DEPTH = 0.016
 const HOUSING_DEPTH = 0.02
 
-/** Decorative portrait monitor on the left showing a terminal. Not interactive. */
+/** Decorative portrait monitor on the left showing an animated terminal. Not interactive. */
 export default function SideMonitor() {
-  const terminal = useMemo(() => makeTerminalTexture(M.width / M.height), [])
+  const terminal = useMemo(() => createTerminalScreen(M.width / M.height), [])
+  useEffect(() => () => terminal.dispose(), [terminal])
   // Approximate back z for the arm link (the panel is only slightly rotated).
   const backZ = M.z - PANEL_DEPTH / 2 - HOUSING_DEPTH
 
@@ -22,7 +23,7 @@ export default function SideMonitor() {
         </RoundedBox>
         <mesh position={[0, 0, PANEL_DEPTH / 2 + 0.0005]}>
           <planeGeometry args={[M.width, M.height]} />
-          <meshBasicMaterial map={terminal} toneMapped={false} />
+          <meshBasicMaterial map={terminal.texture} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0, -PANEL_DEPTH / 2 - HOUSING_DEPTH / 2]}>
           <boxGeometry args={[M.width * 0.6, M.height * 0.4, HOUSING_DEPTH]} />

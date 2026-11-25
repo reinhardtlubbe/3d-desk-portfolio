@@ -17,7 +17,7 @@ export default function SceneOverlay({ visible, view, onBack }: SceneOverlayProp
     <>
       <p className={`scene-hint${inRoom ? ' is-visible' : ''}`} aria-hidden={!inRoom}>
         <span className="scene-hint__dot" aria-hidden="true" />
-        Click the monitor or scroll to zoom in · drag to look around
+        Click the monitor or scroll to zoom in · click the lamp to change the mood
       </p>
 
       <button

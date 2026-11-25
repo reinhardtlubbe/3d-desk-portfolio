@@ -1,4 +1,4 @@
-import type { RefObject } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 import { Canvas } from '@react-three/fiber'
 import CameraRig, { CAMERA_START } from './CameraRig'
 import Effects from './Effects'
@@ -12,6 +12,16 @@ import MainMonitor from './objects/MainMonitor'
 import SideMonitor from './objects/SideMonitor'
 import ShelfKeyboard from './objects/ShelfKeyboard'
 import MechanicalKeyboard from './objects/MechanicalKeyboard'
+import Lamp from './objects/Lamp'
+import DeskClock from './objects/DeskClock'
+import NeonSign from './objects/NeonSign'
+import Mouse from './objects/Mouse'
+import Controller from './objects/Controller'
+import Watch from './objects/Watch'
+import Tray from './objects/Tray'
+import Printer from './objects/Printer'
+import MonitorLightBar from './objects/MonitorLightBar'
+import { tweenToMood, type Mood } from './moods'
 import type { View } from './view'
 
 const BACKGROUND = '#05040c'
@@ -27,6 +37,9 @@ interface ExperienceProps {
 }
 
 export default function Experience({ interactive, view, onRequestView, screenLayer }: ExperienceProps) {
+  const [mood, setMood] = useState<Mood>('night')
+  useEffect(() => tweenToMood(mood), [mood])
+
   return (
     <Canvas
       className="scene-canvas"
@@ -52,6 +65,18 @@ export default function Experience({ interactive, view, onRequestView, screenLay
       <SideMonitor />
       <ShelfKeyboard />
       <MechanicalKeyboard />
+      <MonitorLightBar />
+      <Lamp
+        interactive={interactive && view === 'room'}
+        onToggle={() => setMood((m) => (m === 'night' ? 'warm' : 'night'))}
+      />
+      <DeskClock />
+      <NeonSign />
+      <Mouse />
+      <Controller />
+      <Watch />
+      <Tray />
+      <Printer />
       <CameraRig enabled={interactive} view={view} />
       <Effects />
     </Canvas>

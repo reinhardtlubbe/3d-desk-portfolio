@@ -77,7 +77,8 @@ export function makeFeltTexture() {
 }
 
 /**
- * Placeholder wallpaper for the main monitor (Phase 2 replaces it with live HTML).
+ * Wallpaper drawn on the main screen mesh. The live HTML desktop sits on top of it; this shows
+ * for a moment before the HTML mounts and keeps the screen's bloom halo.
  * Soft overlapping colour blobs in the style of a modern macOS wallpaper, plus a menu bar and dock.
  */
 export function makeWallpaperTexture(aspect: number) {
@@ -121,43 +122,6 @@ export function makeWallpaperTexture(aspect: number) {
     ctx.roundRect((w - dockW) / 2 + 22 + i * ((dockW - 44) / icons), h - 50, 30, 30, 8)
     ctx.fill()
   }
-  return toTexture(canvas)
-}
-
-/** Placeholder terminal for the portrait monitor (Phase 4 animates it). */
-export function makeTerminalTexture(aspect: number) {
-  const w = 512
-  const h = Math.round(w / aspect)
-  const { canvas, ctx } = makeCanvas(w, h)
-  ctx.fillStyle = '#0b0e16'
-  ctx.fillRect(0, 0, w, h)
-  ctx.fillStyle = '#161b27'
-  ctx.fillRect(0, 0, w, 30)
-  ;['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => {
-    ctx.fillStyle = c
-    ctx.beginPath()
-    ctx.arc(18 + i * 18, 15, 5, 0, Math.PI * 2)
-    ctx.fill()
-  })
-
-  const lines: [string, string][] = [
-    ['#7aa2ff', '~/portfolio $ git log --oneline'],
-    ['#e2c08d', 'a3f9c21 feat: desk scene + glow'],
-    ['#e2c08d', '9b1d004 feat: lock screen'],
-    ['#e2c08d', '4c77e8a chore: init vite + r3f'],
-    ['', ''],
-    ['#7aa2ff', '~/portfolio $ cat learning.txt'],
-    ['#9be29b', '> three.js / react-three-fiber'],
-    ['#9be29b', '> TypeScript patterns'],
-    ['#9be29b', '> PostgreSQL performance'],
-    ['', ''],
-    ['#7aa2ff', '~/portfolio $ _'],
-  ]
-  ctx.font = '500 20px "JetBrains Mono", ui-monospace, monospace'
-  lines.forEach(([color, text], i) => {
-    ctx.fillStyle = color
-    ctx.fillText(text, 18, 70 + i * 32)
-  })
   return toTexture(canvas)
 }
 

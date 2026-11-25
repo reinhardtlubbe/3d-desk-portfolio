@@ -14,6 +14,8 @@ export const FLOOR_Y = -DESK.legHeight - DESK.thickness
 /** Walnut monitor riser shelf. z is the shelf's centre; it spans z ± depth/2. */
 export const SHELF = { x: 0, z: -0.255, width: 1.25, depth: 0.24, thickness: 0.03, legHeight: 0.11 }
 export const SHELF_TOP_Y = SHELF.legHeight + SHELF.thickness
+/** Front edge of the shelf; objects "under the shelf" sit just behind this z. */
+export const SHELF_FRONT_Z = SHELF.z + SHELF.depth / 2
 
 /** Monitor arm poles clamp to the very back of the desk, behind the shelf. */
 export const ARM_POLE_Z = -0.39
@@ -41,3 +43,13 @@ export const DESK_MAT = { x: 0.08, z: 0.13, width: 0.95, depth: 0.42, thickness:
 
 export const MECH_KEYBOARD = { x: 0.1, z: 0.1 }
 export const SHELF_KEYBOARD = { x: 0.12, z: -0.215 }
+
+/** Props. x/z are positions on the desk (or shelf); rotationY in radians. */
+export const LAMP = { x: -0.54, z: -0.22 } // on the shelf, left end
+export const DESK_CLOCK = { x: -0.13, z: SHELF_FRONT_Z - 0.03 } // under the shelf
+export const NEON_SIGN = { x: 0.16, z: SHELF_FRONT_Z - 0.035 } // under the shelf, right of the clock
+export const MOUSE = { x: 0.4, z: 0.05, rotationY: -0.12 }
+export const CONTROLLER = { x: 0.37, z: 0.24, rotationY: -0.35 }
+export const WATCH = { x: -0.2, z: 0.2, rotationY: 0.95 }
+export const TRAY = { x: -0.63, z: 0.2, rotationY: 0.12 }
+export const PRINTER = { x: 0.77, z: -0.19 }
