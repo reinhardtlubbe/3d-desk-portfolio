@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import { MAIN_MONITOR } from './layout'
 import type { View } from './view'
+import { TWEEN_DURATION, TWEEN_EASE } from './timing'
 
 /**
  * Orbit limits. Angles are in radians and measured around ORBIT_TARGET.
@@ -21,9 +22,6 @@ export const AZIMUTH_LIMIT = (55 * Math.PI) / 180
 export const MIN_POLAR = (40 * Math.PI) / 180
 export const MAX_POLAR = (86 * Math.PI) / 180
 
-/** Seated-view transition. */
-export const TWEEN_DURATION = 1.4
-export const TWEEN_EASE = 'power3.inOut'
 /** Margin around the screen in the seated view: 1 = screen edges touch the viewport edges. */
 export const SCREEN_FILL = 1.06
 

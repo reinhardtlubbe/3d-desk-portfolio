@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { TWEEN_DURATION } from '../scene/CameraRig'
+import { TWEEN_DURATION } from '../scene/timing'
 import type { View } from '../scene/view'
 
 /** Accumulated wheel deltaY needed before a scroll counts as a zoom gesture (filters tiny nudges). */

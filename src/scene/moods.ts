@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { prefersReducedMotion } from '../hooks/reducedMotion'
 
 /**
  * Lighting moods toggled by clicking the lamp.
@@ -58,7 +59,7 @@ export const WARM: MoodPalette = {
   lampCore: 4,
 }
 
-export const MOOD_TWEEN_DURATION = 1.2
+export const MOOD_TWEEN_DURATION = prefersReducedMotion ? 0.2 : 1.2
 
 /** Shared blend factor read every frame by mood-aware objects. 0 = NIGHT, 1 = WARM. */
 export const moodBlend = { t: 0 }

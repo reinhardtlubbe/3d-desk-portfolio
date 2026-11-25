@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
 import { getApp, type AppId } from './apps'
 import Dock from './Dock'
@@ -16,12 +16,28 @@ const CASCADE_SLOTS = 5
 /** Keep at least this much of a dragged window on screen so it can always be grabbed back. */
 const MIN_VISIBLE = 90
 
+interface DesktopProps {
+  /** Phone layout: windows always open full screen, no dragging, smaller dock. */
+  compact?: boolean
+  /** True while the visitor is using the desktop; moves keyboard focus to the dock. */
+  active?: boolean
+}
+
 /**
- * The modern desktop OS shown on the main monitor (and, later, as the mobile fallback).
+ * The modern desktop OS shown on the main monitor and as the mobile fallback.
  * It fills its container, so the same component works pinned in 3D or full screen.
  */
-export default function Desktop() {
+export default function Desktop({ compact = false, active = true }: DesktopProps) {
   const rootRef = useRef<HTMLDivElement>(null)
+
+  // Keyboard users land on the dock as soon as they sit down (preventScroll: the 3D-transformed
+  // screen must never be scrolled into view by the browser).
+  // Skipped on phones: touch users don't need it and it leaves a focus ring on the first icon.
+  useEffect(() => {
+    if (!active || compact) return
+    const first = rootRef.current?.querySelector<HTMLElement>('.os-dock__app')
+    first?.focus({ preventScroll: true })
+  }, [active, compact])
   const [windows, setWindows] = useState<WindowState[]>([])
   const topZ = useRef(10)
 
@@ -59,7 +75,7 @@ export default function Desktop() {
     const usableH = h - MENU_BAR_HEIGHT - DOCK_CLEARANCE
     const x = Math.max(12, (w - size.w) / 2 + (slot - 2) * CASCADE_STEP.x)
     const y = Math.max(MENU_BAR_HEIGHT + 10, MENU_BAR_HEIGHT + (usableH - size.h) / 2 + (slot - 2) * CASCADE_STEP.y)
-    setWindows((prev) => [...prev, { id, x, y, z, minimized: false, maximized: false }])
+    setWindows((prev) => [...prev, { id, x, y, z, minimized: false, maximized: compact }])
   }
 
   const close = (id: AppId) => setWindows((prev) => prev.filter((w) => w.id !== id))
@@ -74,17 +90,19 @@ export default function Desktop() {
   }
 
   const visible = windows.filter((w) => !w.minimized)
-  const active = visible.length ? visible.reduce((a, b) => (b.z > a.z ? b : a)) : undefined
+  const focused = visible.length ? visible.reduce((a, b) => (b.z > a.z ? b : a)) : undefined
 
   return (
-    <div className="os" ref={rootRef}>
+    <div className={`os${compact ? ' is-compact' : ''}`} ref={rootRef}>
       <div className="os-wallpaper" aria-hidden="true" />
-      <MenuBar activeLabel={active ? getApp(active.id).label : 'Desktop'} />
+      <MenuBar activeLabel={focused ? getApp(focused.id).label : 'Desktop'} />
 
       <main className={`os-welcome${visible.length ? ' is-dimmed' : ''}`} aria-hidden={visible.length > 0}>
         <p className="os-welcome__hello">hello</p>
         <h1>I'm {profile.name.split(' ')[0]}.</h1>
-        <p>{profile.title} · Open an app from the dock below to explore my CV.</p>
+        <p>
+          {profile.title} · {compact ? 'Tap' : 'Open'} an app in the dock below to explore my CV.
+        </p>
       </main>
 
       {windows.map((win) => {
@@ -94,11 +112,11 @@ export default function Desktop() {
             key={win.id}
             app={getApp(win.id)}
             win={win}
-            active={win === active}
+            active={win === focused}
             onFocus={() => focus(win.id)}
             onClose={() => close(win.id)}
             onMinimize={() => update(win.id, { minimized: true })}
-            onToggleMaximize={() => update(win.id, { maximized: !win.maximized, z: ++topZ.current })}
+            onToggleMaximize={() => !compact && update(win.id, { maximized: !win.maximized, z: ++topZ.current })}
             onMove={(x, y) => move(win.id, x, y)}
             getPxScale={getPxScale}
           >

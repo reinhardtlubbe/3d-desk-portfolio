@@ -22,6 +22,7 @@ import Tray from './objects/Tray'
 import Printer from './objects/Printer'
 import MonitorLightBar from './objects/MonitorLightBar'
 import { tweenToMood, type Mood } from './moods'
+import ReadySignal from './ReadySignal'
 import type { View } from './view'
 
 const BACKGROUND = '#05040c'
@@ -34,9 +35,19 @@ interface ExperienceProps {
   onRequestView: (view: View) => void
   /** DOM layer above the canvas that hosts the monitor's live HTML screen. */
   screenLayer: RefObject<HTMLDivElement | null>
+  /** Loading milestones: WebGL context created, then first frames rendered. */
+  onCreated?: () => void
+  onReady?: () => void
 }
 
-export default function Experience({ interactive, view, onRequestView, screenLayer }: ExperienceProps) {
+export default function Experience({
+  interactive,
+  view,
+  onRequestView,
+  screenLayer,
+  onCreated,
+  onReady,
+}: ExperienceProps) {
   const [mood, setMood] = useState<Mood>('night')
   useEffect(() => tweenToMood(mood), [mood])
 
@@ -48,6 +59,9 @@ export default function Experience({ interactive, view, onRequestView, screenLay
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       // Right-click on the monitor is a zoom trigger, so never show the browser menu over the scene.
       onContextMenu={(e) => e.preventDefault()}
+      onCreated={() => onCreated?.()}
+      role="img"
+      aria-label="3D scene of a dark, softly lit desk with two monitors, a walnut shelf, a lamp, a clock and an Open to Work sign. The main monitor opens Reinhardt's CV desktop."
     >
       <color attach="background" args={[BACKGROUND]} />
       <Lighting />
@@ -79,6 +93,7 @@ export default function Experience({ interactive, view, onRequestView, screenLay
       <Printer />
       <CameraRig enabled={interactive} view={view} />
       <Effects />
+      {onReady && <ReadySignal onReady={onReady} />}
     </Canvas>
   )
 }

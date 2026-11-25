@@ -220,3 +220,54 @@
 .os-dock__dot.is-open {
   background: rgba(255, 255, 255, 0.85);
 }
+
+/* ---------- Compact (phone) layout ---------- */
+.os.is-compact .os-menubar__item,
+.os.is-compact .os-menubar__right svg {
+  display: none;
+}
+
+.os.is-compact .os-welcome {
+  padding: 0 24px;
+  inset: 30px 0 90px;
+}
+
+.os.is-compact .os-welcome__hello {
+  font-size: 72px;
+}
+
+.os.is-compact .os-welcome h1 {
+  font-size: 26px;
+}
+
+.os.is-compact .os-welcome p:last-child {
+  font-size: 14px;
+}
+
+.os.is-compact .os-dock {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  gap: 6px;
+  padding: 7px 8px 4px;
+  border-radius: 18px;
+  max-width: calc(100% - 16px);
+}
+
+.os.is-compact .os-dock__tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+
+.os.is-compact .os-dock__tile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.os.is-compact .os-dock__label {
+  display: none;
+}
+
+/* Touch: no hover lift (it sticks after a tap). */
+.os.is-compact .os-dock__app:hover .os-dock__tile {
+  transform: none;
+}

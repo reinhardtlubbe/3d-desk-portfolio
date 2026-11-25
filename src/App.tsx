@@ -1,34 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import Experience from './scene/Experience'
-import type { View } from './scene/view'
-import { useZoomGesture } from './hooks/useZoomGesture'
-import LockScreen from './ui/LockScreen'
-import SceneOverlay from './ui/SceneOverlay'
+import { useIsMobile } from './hooks/useIsMobile'
+import MobileApp from './MobileApp'
+import Scene3DApp from './Scene3DApp'
 
+/** Picks the full 3D experience on desktop, or the simplified 2D desktop on phones/tablets. */
 export default function App() {
-  const [unlocked, setUnlocked] = useState(false)
-  const [view, setView] = useState<View>('room')
-  // Stable DOM layer the monitor's HTML screen is portalled into (see MainMonitor).
-  const screenLayer = useRef<HTMLDivElement>(null)
-
-  useZoomGesture({ enabled: unlocked, view, onRequestView: setView })
-
-  // Escape always stands the visitor back up from the seated screen view.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setView('room')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  return (
-    <>
-      {/* The scene renders behind the lock screen so it is warm and visible through the blur. */}
-      <Experience interactive={unlocked} view={view} onRequestView={setView} screenLayer={screenLayer} />
-      <div ref={screenLayer} className="screen-layer" />
-      <SceneOverlay visible={unlocked} view={view} onBack={() => setView('room')} />
-      <LockScreen onUnlock={() => setUnlocked(true)} />
-    </>
-  )
+  const mobile = useIsMobile()
+  return mobile ? <MobileApp /> : <Scene3DApp />
 }

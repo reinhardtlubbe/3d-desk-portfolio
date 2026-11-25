@@ -30,3 +30,31 @@ body {
   inset: 0;
   pointer-events: none;
 }
+
+/* Mobile fallback: the desktop OS fills the (dynamic) viewport. */
+.mobile-shell {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+}
+
+/* Visually hidden until focused (keyboard skip-style controls). */
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

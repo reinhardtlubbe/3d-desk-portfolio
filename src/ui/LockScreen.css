@@ -110,3 +110,39 @@
   font-size: 12px;
   opacity: 0.5;
 }
+
+.lock--loading {
+  cursor: progress;
+}
+
+.lock__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  height: 41px; /* same footprint as the button, so nothing jumps when it appears */
+}
+
+.lock__bar {
+  width: 180px;
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lock__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6d5cff, #c04bff, #ff8a3d);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.lock__status {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.6;
+}

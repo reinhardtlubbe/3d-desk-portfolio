@@ -97,7 +97,7 @@ export default function MainMonitor({ interactive, seated, onActivate, htmlLayer
           pointerEvents={seated ? 'auto' : 'none'}
         >
           <div style={{ width: SCREEN_PX.width, height: SCREEN_PX.height }} inert={!seated}>
-            <Desktop />
+            <Desktop active={seated} />
           </div>
         </Html>
         <mesh position={[0, 0, -PANEL_DEPTH / 2 - HOUSING_DEPTH / 2]}>

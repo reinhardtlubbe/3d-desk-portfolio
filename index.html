@@ -2,19 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Reinhardt Lubbe · Software Engineer</title>
-    <meta name="description" content="Interactive 3D desk portfolio of Reinhardt Lubbe, software engineer." />
+    <meta
+      name="description"
+      content="Reinhardt Lubbe is a software engineer and BSc IT (Software Engineering) student at Eduvos, focused on databases, SQL, backend systems and data-driven apps. Explore his CV on an interactive 3D desk."
+    />
+    <meta name="author" content="Reinhardt Lubbe" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#05040c" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Social previews. Once the site has its final domain, make og:image and og:url absolute
+         (e.g. https://your-domain/og-image.png) so every platform picks them up. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reinhardt Lubbe · Software Engineer" />
+    <meta
+      property="og:description"
+      content="Interactive 3D portfolio: sit at the desk and browse my CV on a working desktop."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Reinhardt Lubbe, Software Engineer: a dark desk lit in blue and purple" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reinhardt Lubbe · Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Interactive 3D portfolio: sit at the desk and browse my CV on a working desktop."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Reinhardt Lubbe",
+        "jobTitle": "Software Engineer",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Eduvos" },
+        "knowsAbout": [
+          "Python", "JavaScript", "TypeScript", "PHP", "SQL", "PostgreSQL", "MySQL", "SQLite",
+          "React Native", "Expo", "REST APIs", "Database design"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; color: #f4f2ff; line-height: 1.6">
+        <h1>Reinhardt Lubbe · Software Engineer</h1>
+        <p>
+          BSc Information Technology (Software Engineering) student at Eduvos with hands-on experience in
+          software development, relational database design, SQL and backend systems, and industry exposure at
+          Swordfish Software.
+        </p>
+        <p>This interactive portfolio needs JavaScript to show the full CV and contact details.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

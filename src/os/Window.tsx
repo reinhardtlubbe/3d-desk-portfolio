@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { SCROLL_REGION_ATTR } from '../hooks/useZoomGesture'
 import type { AppDef, AppId } from './apps'
 import AppIcon from './AppIcon'
@@ -52,6 +52,12 @@ export default function Window({
   children,
 }: WindowProps) {
   const drag = useRef<DragState | null>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  // Move keyboard focus into a window when it opens, so Tab continues inside it.
+  useEffect(() => {
+    sectionRef.current?.focus({ preventScroll: true })
+  }, [])
 
   const startDrag = (e: ReactPointerEvent<HTMLElement>) => {
     if (win.maximized || e.button !== 0 || (e.target as Element).closest('button')) return
@@ -74,6 +80,8 @@ export default function Window({
 
   return (
     <section
+      ref={sectionRef}
+      tabIndex={-1}
       className={classes}
       style={{ ...geometry, zIndex: win.z }}
       hidden={win.minimized}
