@@ -65,6 +65,8 @@ export interface Certification {
   name: string
   /** Certificate scan in /public/certificates. The viewer shows a placeholder if it is missing. */
   image: string
+  /** Full title and date as printed on the certificate, shown in the viewer. */
+  detail?: string
 }
 
 export const profile: Profile = {
@@ -253,9 +255,24 @@ export const experience: ExperienceItem[] = [
 
 /** Drop the scans into public/certificates/ using exactly these filenames. */
 export const certifications: Certification[] = [
-  { issuer: 'Udemy', name: 'Python Zero to Hero', image: '/certificates/python-zero-to-hero.png' },
-  { issuer: 'LearnFast', name: 'Assessor Certification', image: '/certificates/assessor-certification.png' },
-  { issuer: 'Eduvos', name: 'Top Achiever Certificate', image: '/certificates/top-achiever.png' },
+  {
+    issuer: 'Udemy',
+    name: 'Python Zero to Hero',
+    image: '/certificates/python-zero-to-hero.png',
+    detail: 'The Complete Python Bootcamp From Zero to Hero in Python · 22 hours · August 2024',
+  },
+  {
+    issuer: 'LearnFast',
+    name: 'Assessor Certification',
+    image: '/certificates/assessor-certification.png',
+    detail: 'OD-ETDP Assessor · October 2024',
+  },
+  {
+    issuer: 'Eduvos',
+    name: 'Top Achiever Certificate',
+    image: '/certificates/top-achiever.png',
+    detail: 'Top Achiever Award, Block 3 · November 2026',
+  },
 ]
 
 export const referencesNote = 'References available on request.'

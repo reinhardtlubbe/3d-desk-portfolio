@@ -35,6 +35,7 @@ export default function CertificationsPage() {
 
         <h1 className="page-title cert-detail__title">{cert.name}</h1>
         <p className="page-subtitle">{cert.issuer}</p>
+        {cert.detail && <p className="muted cert-detail__meta">{cert.detail}</p>}
 
         {hasImage ? (
           <figure className="cert-detail__figure">

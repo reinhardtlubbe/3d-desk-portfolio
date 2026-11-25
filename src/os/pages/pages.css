@@ -561,3 +561,7 @@
 .cert-detail__placeholder p {
   margin: 0;
 }
+
+.cert-detail__meta {
+  margin: -2px 0 0;
+}
