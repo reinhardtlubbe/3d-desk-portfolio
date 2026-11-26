@@ -413,4 +413,10 @@ export const modelCredits: ModelCredit[] = [
     authorUrl: 'https://sketchfab.com/FredDrabble',
     source: 'https://sketchfab.com/3d-models/ps5-controller-f75caead1dc1474195eb32a7f4c71117',
   },
+  {
+    title: 'Wristwatch',
+    author: 'SamRi',
+    authorUrl: 'https://sketchfab.com/Samiri',
+    source: 'https://sketchfab.com/3d-models/wristwatch-b2cebe689c7b4010b6f87c3ad3ceb1a5',
+  },
 ]

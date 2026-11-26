@@ -15,7 +15,6 @@ import MechanicalKeyboard from './objects/MechanicalKeyboard'
 import Lamp from './objects/Lamp'
 import DeskClock from './objects/DeskClock'
 import NeonSign from './objects/NeonSign'
-import Watch from './objects/Watch'
 import Tray from './objects/Tray'
 import Printer from './objects/Printer'
 import MonitorLightBar from './objects/MonitorLightBar'
@@ -25,6 +24,7 @@ import { POSTERS } from './layout'
 import PlantModel from './models/PlantModel'
 import ControllerModel from './models/ControllerModel'
 import TrackpadModel from './models/TrackpadModel'
+import WatchModel from './models/WatchModel'
 import { tweenToMood, type Mood } from './moods'
 import ReadySignal from './ReadySignal'
 import type { View } from './view'
@@ -92,7 +92,7 @@ export default function Experience({
       <NeonSign />
       <TrackpadModel />
       <ControllerModel />
-      <Watch />
+      <WatchModel />
       <Tray />
       <Printer />
       {POSTERS.map((p) => (
