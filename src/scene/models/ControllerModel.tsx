@@ -5,8 +5,12 @@ import ModelSlot from './ModelSlot'
 
 /** Real DualSense width (≈ 16 cm). */
 const WIDTH = 0.16
-/** The file stands the controller on its edge facing +z; tip it back to lie flat, face up. */
-const LAY_FLAT: [number, number, number] = [-Math.PI / 2, 0, 0]
+/**
+ * The file poses the controller as if held: face toward +z, tilted ~32° up (the thumbstick axis
+ * points along (0, 0.53, 0.85)). Rotating −58° about x turns that axis straight up, so it lies flat,
+ * face up, with the triggers away from the viewer and the grips toward them.
+ */
+const LAY_FLAT: [number, number, number] = [-Math.atan2(0.85, 0.53), 0, 0]
 
 /** Game controller on the mat (Sketchfab model, see credits), with the code-built pad as fallback. */
 export default function ControllerModel() {
