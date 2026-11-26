@@ -113,15 +113,31 @@ export const skills: SkillGroup[] = [
     label: 'Programming languages',
     items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'PHP', 'HTML5', 'CSS3'],
   },
-  { label: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite'] },
+  { label: 'Databases', items: ['PostgreSQL', 'Supabase', 'MySQL', 'SQLite'] },
   {
     label: 'Frameworks & libraries',
-    items: ['React', 'React Native', 'Expo', 'Three.js', 'React Three Fiber', 'GSAP', 'REST APIs'],
+    items: [
+      'React',
+      'Next.js',
+      'React Native',
+      'Expo',
+      'Tailwind CSS',
+      'Three.js',
+      'React Three Fiber',
+      'GSAP',
+      'Zod',
+      'REST APIs',
+    ],
+  },
+  {
+    label: 'APIs & integrations',
+    items: ['Paystack payments', 'Google Calendar API', 'Resend email', 'OAuth 2.0', 'Webhooks'],
   },
   {
     label: 'Data & backend',
     items: [
       'Relational schema design',
+      'Row-level security',
       'Versioned migrations',
       'Data validation & normalisation',
       'Transactions & data integrity',
@@ -219,6 +235,74 @@ export const projects: Project[] = [
       'Papa Parse',
       'SheetJS',
       'Jest',
+    ],
+  },
+  {
+    name: 'Elegance by Yvonne',
+    tagline: 'Booking and payments website for a nail studio in Lynnwood, Pretoria',
+    context: 'Full-stack web project · 2026',
+    // The repository is private, so only the live site is linked.
+    url: '',
+    liveUrl: 'https://elegance-by-yvonne.vercel.app',
+    summary:
+      'A booking website built for a real nail studio. Clients browse the gallery and price list, pick services and a time from live availability, and pay a deposit online; the owner runs everything from an admin dashboard, with payments, refunds, calendar sync and emails handled automatically.',
+    stats: [
+      { value: '11', label: 'Postgres tables' },
+      { value: '4', label: 'third-party integrations' },
+      { value: '50%', label: 'deposit paid online' },
+      { value: '24h', label: 'automatic refund window' },
+    ],
+    bullets: [
+      'Built a full-stack Next.js 16 (App Router) site on Supabase Postgres, Auth and Storage, with row-level security policies on the data.',
+      'Designed a booking wizard with per-nail service quantities and live availability from working hours, time off, existing bookings and the owner’s Google Calendar.',
+      'Integrated Paystack for 50% deposits, webhook-confirmed payments, online balance payments and policy-based automatic refunds.',
+      'Built an admin dashboard for bookings, hours, time off, booking rules, services and prices, gallery uploads and site content.',
+    ],
+    sections: [
+      {
+        title: 'Booking & availability',
+        items: [
+          'Available slots = working hours − time off − existing bookings − busy times in her Google Calendar, with no same-day bookings and a buffer after each client.',
+          'Guests or signed-in clients can book; a slot is held for 30 minutes while the deposit is paid.',
+          'Clients manage bookings from their account or a secure emailed link: add to calendar (.ics), reschedule, cancel, or pay the balance.',
+        ],
+      },
+      {
+        title: 'Payments & cancellation policy',
+        items: [
+          'The configurable deposit (default 50%) is paid online through Paystack; payments are confirmed by webhook.',
+          'Cancelling or rescheduling more than 24 hours ahead refunds the deposit automatically; later cancellations keep it, matching the studio’s policy.',
+          'If the studio cancels, everything paid online is refunded; any outstanding balance triggers an emailed payment link.',
+        ],
+      },
+      {
+        title: 'Admin dashboard',
+        items: [
+          'Complete bookings with a final total, record in-person payments, and mark no-shows or cancel and refund.',
+          'Manage working hours, time off, booking rules, the Google Calendar connection, services and prices, gallery images and site content.',
+        ],
+      },
+      {
+        title: 'Platform & integrations',
+        items: [
+          'Supabase Postgres schema with 11 tables, row-level security policies, versioned migrations and seed data from the studio’s price list.',
+          'Google Calendar via OAuth (free/busy and events), Resend for branded confirmation, reminder, cancellation and refund emails.',
+          'Deployed on Vercel with a daily cron job for reminder emails; Zod validates inputs on the server.',
+        ],
+      },
+    ],
+    tech: [
+      'TypeScript',
+      'Next.js',
+      'React',
+      'Tailwind CSS',
+      'Supabase',
+      'PostgreSQL',
+      'Paystack',
+      'Google Calendar API',
+      'Resend',
+      'Zod',
+      'Vercel',
     ],
   },
   {

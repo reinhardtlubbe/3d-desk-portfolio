@@ -59,3 +59,6 @@ export const PRINTER = { x: 0.77, z: -0.19 }
  * x/y = centre on the wall; the frame is sized from the image, within these bounds.
  */
 export const POSTER = { x: 0.77, y: 0.57, maxWidth: 0.32, maxHeight: 0.42 }
+
+/** Potted plant on the desk itself, left of the shelf and the lamp. */
+export const PLANT = { x: -0.77, z: -0.24 }
