@@ -377,3 +377,40 @@ export const certifications: Certification[] = [
 ]
 
 export const referencesNote = 'References available on request.'
+
+/** 3D models used in the scene. All CC BY 4.0, which requires this visible attribution. */
+export interface ModelCredit {
+  title: string
+  author: string
+  authorUrl: string
+  source: string
+}
+
+export const MODEL_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+
+export const modelCredits: ModelCredit[] = [
+  {
+    title: 'Headphones',
+    author: 'j',
+    authorUrl: 'https://sketchfab.com/gmanfromhl2',
+    source: 'https://sketchfab.com/3d-models/headphones-77cf27e3b72540929ad02cc44f4f806b',
+  },
+  {
+    title: 'Magic Trackpad 2',
+    author: 'EwanLejkowski',
+    authorUrl: 'https://sketchfab.com/EwanLejkowski',
+    source: 'https://sketchfab.com/3d-models/magic-trackpad-2-2757ac3ae4614f2cb9f4ff255c72a807',
+  },
+  {
+    title: 'Assignment 8: Plant',
+    author: 'Teague McGinn',
+    authorUrl: 'https://sketchfab.com/mcginn3',
+    source: 'https://sketchfab.com/3d-models/assignment-8-plant-4e4e9400cb95484e874daf37fa1a3f18',
+  },
+  {
+    title: 'ps5 controller',
+    author: 'Fred Drabble',
+    authorUrl: 'https://sketchfab.com/FredDrabble',
+    source: 'https://sketchfab.com/3d-models/ps5-controller-f75caead1dc1474195eb32a7f4c71117',
+  },
+]

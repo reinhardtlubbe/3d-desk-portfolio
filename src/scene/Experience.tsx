@@ -15,8 +15,6 @@ import MechanicalKeyboard from './objects/MechanicalKeyboard'
 import Lamp from './objects/Lamp'
 import DeskClock from './objects/DeskClock'
 import NeonSign from './objects/NeonSign'
-import Mouse from './objects/Mouse'
-import Controller from './objects/Controller'
 import Watch from './objects/Watch'
 import Tray from './objects/Tray'
 import Printer from './objects/Printer'
@@ -24,7 +22,9 @@ import MonitorLightBar from './objects/MonitorLightBar'
 import Poster from './objects/Poster'
 import HeadphoneStand from './objects/HeadphoneStand'
 import { POSTERS } from './layout'
-import Plant from './objects/Plant'
+import PlantModel from './models/PlantModel'
+import ControllerModel from './models/ControllerModel'
+import TrackpadModel from './models/TrackpadModel'
 import { tweenToMood, type Mood } from './moods'
 import ReadySignal from './ReadySignal'
 import type { View } from './view'
@@ -90,8 +90,8 @@ export default function Experience({
       />
       <DeskClock />
       <NeonSign />
-      <Mouse />
-      <Controller />
+      <TrackpadModel />
+      <ControllerModel />
       <Watch />
       <Tray />
       <Printer />
@@ -99,7 +99,7 @@ export default function Experience({
         <Poster key={p.url} {...p} />
       ))}
       <HeadphoneStand />
-      <Plant />
+      <PlantModel />
       <CameraRig enabled={interactive} view={view} />
       <Effects />
       {onReady && <ReadySignal onReady={onReady} />}

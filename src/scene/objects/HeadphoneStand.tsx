@@ -1,5 +1,12 @@
 import { HEADPHONES, SHELF_TOP_Y } from '../layout'
+import FittedModel from '../models/FittedModel'
+import ModelSlot from '../models/ModelSlot'
 import Headphones from './Headphones'
+
+/** Width of the headphones across the ear cups, in metres. */
+const HEADPHONES_WIDTH = 0.19
+/** The file has the cups front-to-back (along z); turn 90° so they hang left and right. */
+const CUPS_LEFT_RIGHT: [number, number, number] = [0, Math.PI / 2, 0]
 
 const ALUMINIUM = '#b8bbc4'
 const BASE = { radius: 0.045, height: 0.008 }
@@ -26,9 +33,24 @@ export default function HeadphoneStand() {
         <meshStandardMaterial color={ALUMINIUM} metalness={0.85} roughness={0.35} />
       </mesh>
       {/* Headband's inner top rests on the cradle's top surface. */}
-      <group position={[0, cradleY + CRADLE.radius, 0]}>
-        <Headphones />
-      </group>
+      <ModelSlot
+        fallback={
+          <group position={[0, cradleY + CRADLE.radius, 0]}>
+            <Headphones />
+          </group>
+        }
+      >
+        {/* The model is hung by its outer top edge, a band-thickness above the cradle. */}
+        <group position={[0, cradleY + CRADLE.radius + 0.012, 0]}>
+          <FittedModel
+            url="/models/headphones.glb"
+            size={HEADPHONES_WIDTH}
+            axis="x"
+            rotation={CUPS_LEFT_RIGHT}
+            anchor="top"
+          />
+        </group>
+      </ModelSlot>
     </group>
   )
 }

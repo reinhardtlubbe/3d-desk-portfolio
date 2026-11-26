@@ -1,4 +1,4 @@
-import { education, experience, profile } from '../../data/content'
+import { education, experience, MODEL_LICENSE, modelCredits, profile } from '../../data/content'
 import type { PageProps } from './types'
 import Avatar from '../../ui/Avatar'
 
@@ -52,6 +52,29 @@ export default function AboutPage({ onOpenApp }: PageProps) {
           </a>
         )}
       </div>
+
+      <footer className="credits">
+        <p className="label">3D model credits</p>
+        <p>
+          {modelCredits.map((c, i) => (
+            <span key={c.source}>
+              {i > 0 && ' · '}
+              <a href={c.source} target="_blank" rel="noopener noreferrer">
+                {c.title}
+              </a>{' '}
+              by{' '}
+              <a href={c.authorUrl} target="_blank" rel="noopener noreferrer">
+                {c.author}
+              </a>
+            </span>
+          ))}
+          . Licensed under{' '}
+          <a href={MODEL_LICENSE.url} target="_blank" rel="noopener noreferrer">
+            {MODEL_LICENSE.name}
+          </a>
+          ; resized and scaled for this scene.
+        </p>
+      </footer>
     </article>
   )
 }
