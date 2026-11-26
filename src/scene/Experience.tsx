@@ -22,6 +22,8 @@ import Tray from './objects/Tray'
 import Printer from './objects/Printer'
 import MonitorLightBar from './objects/MonitorLightBar'
 import Poster from './objects/Poster'
+import HeadphoneStand from './objects/HeadphoneStand'
+import { POSTERS } from './layout'
 import Plant from './objects/Plant'
 import { tweenToMood, type Mood } from './moods'
 import ReadySignal from './ReadySignal'
@@ -93,7 +95,10 @@ export default function Experience({
       <Watch />
       <Tray />
       <Printer />
-      <Poster />
+      {POSTERS.map((p) => (
+        <Poster key={p.url} {...p} />
+      ))}
+      <HeadphoneStand />
       <Plant />
       <CameraRig enabled={interactive} view={view} />
       <Effects />

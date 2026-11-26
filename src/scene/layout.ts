@@ -55,10 +55,17 @@ export const TRAY = { x: -0.63, z: 0.2, rotationY: 0.12 }
 export const PRINTER = { x: 0.77, z: -0.19 }
 
 /**
- * Framed poster on the wall, right of the main monitor and above the printer.
- * x/y = centre on the wall; the frame is sized from the image, within these bounds.
+ * Framed posters on the wall (images in /public). x/y = centre on the wall; each frame is sized
+ * from its image within maxWidth/maxHeight. The second hangs further right and a little lower
+ * than the first, so the pair looks casually hung rather than lined up.
  */
-export const POSTER = { x: 0.77, y: 0.57, maxWidth: 0.32, maxHeight: 0.42 }
+export const POSTERS = [
+  { url: '/poster.png', x: 0.77, y: 0.57, maxWidth: 0.32, maxHeight: 0.42 },
+  { url: '/poster_2.png', x: 1.13, y: 0.45, maxWidth: 0.3, maxHeight: 0.36 },
+]
+
+/** Headphones on a stand, on the shelf's right end (between the main monitor and the printer). */
+export const HEADPHONES = { x: 0.53, z: -0.2 }
 
 /** Potted plant on the desk itself, left of the shelf and the lamp. */
 export const PLANT = { x: -0.77, z: -0.24 }
