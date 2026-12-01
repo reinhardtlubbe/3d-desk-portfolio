@@ -317,7 +317,7 @@ export const projects: Project[] = [
       'Built the scene with Three.js through React Three Fiber: limited orbit, bloom post-processing, and a lamp that cross-fades the room between two lighting moods.',
       'Animated a GSAP camera transition to a seated view that sizes the screen to any window shape.',
       'Rendered the desktop as real, interactive React on the 3D monitor, with draggable, minimisable windows and a dock.',
-      'Lazy-loaded the 3D engine so the first paint is about 77 kB, with a 2D fallback for phones and touch devices.',
+      'Lazy-loaded the 3D engine so the first paint needs under 90 kB of JavaScript, with a 2D fallback for phones and touch devices.',
       'Added keyboard navigation, reduced-motion support and SEO metadata; deployed on Vercel with automatic deploys from GitHub.',
     ],
     tech: ['TypeScript', 'React', 'Three.js', 'React Three Fiber', 'GSAP', 'Vite', 'Vercel'],
