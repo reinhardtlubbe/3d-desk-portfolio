@@ -1,8 +1,8 @@
 # Interactive 3D Desk Portfolio
 
-[![Reinhardt Lubbe · Software Engineer · Interactive 3D portfolio](public/og-image.png)](https://cv-3d-desktop.vercel.app)
+[![Reinhardt Lubbe · Software Engineer · Interactive 3D portfolio](public/og-image.png)](https://3d-desk-portfolio.vercel.app)
 
-**Live site: [cv-3d-desktop.vercel.app](https://cv-3d-desktop.vercel.app)**
+**Live site: [3d-desk-portfolio.vercel.app](https://3d-desk-portfolio.vercel.app)**
 
 The personal portfolio of **Reinhardt Lubbe**, software engineer. Instead of a static CV page, visitors
 land in a softly lit 3D desk scene in the browser, sit down at the monitor, and browse the CV inside a
@@ -201,7 +201,11 @@ directory `dist`).
 
 SEO and sharing: page title and description, Open Graph and Twitter card tags with `og-image.png`,
 JSON-LD `Person` data, `robots.txt`, `sitemap.xml` and a canonical URL. If the domain changes, update the
-absolute URLs in `index.html` and `public/sitemap.xml`.
+absolute URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+
+The site's earlier address, `cv-3d-desktop.vercel.app`, still works: `vercel.json` permanently redirects
+(308) every request on that host to the same path on `3d-desk-portfolio.vercel.app`, so old links keep
+working.
 
 ## Credits
 

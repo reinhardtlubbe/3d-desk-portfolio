@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cv-3d-desktop.vercel.app/sitemap.xml
+Sitemap: https://3d-desk-portfolio.vercel.app/sitemap.xml

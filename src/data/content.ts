@@ -309,8 +309,8 @@ export const projects: Project[] = [
     name: 'Interactive 3D Desk Portfolio',
     tagline: 'This website: a 3D desk scene with a working desktop OS on its monitor',
     context: 'Personal project · 2026',
-    url: 'https://github.com/reinhardtlubbe/cv_3D_desktop',
-    liveUrl: 'https://cv-3d-desktop.vercel.app',
+    url: 'https://github.com/reinhardtlubbe/3d-desk-portfolio',
+    liveUrl: 'https://3d-desk-portfolio.vercel.app',
     summary:
       'An interactive portfolio rendered in the browser. Visitors look around a softly lit desk built entirely from code (no 3D models), sit down at the monitor, and browse this CV in a macOS-style desktop that runs as live React on the screen.',
     bullets: [
